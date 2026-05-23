@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { interleaveRailItems } from "../utils/newspaper";
+import { ADS } from "../ads";
+import ArticleThumbnail from "./ArticleThumbnail.astro";
+import RailAd from "./RailAd.astro";
+
+interface Props {
+  articles: CollectionEntry<"articles">[];
+  side: "left" | "right";
+}
+
+const { articles, side } = Astro.props;
+const items = interleaveRailItems(articles, ADS, side);
+---
+
+<aside class="flex flex-col gap-4">
+  {items.map((item) =>
+    item.kind === "thumbnail" ? (
+      <ArticleThumbnail article={item.article} />
+    ) : (
+      <RailAd ad={item.ad} />
+    ),
+  )}
+</aside>

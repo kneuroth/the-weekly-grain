@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+import { fakePageNumber } from "../utils/newspaper";
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const articles = await getCollection("articles");
+const target = articles.find((a) => a.data.slug === slug);
+const page = fakePageNumber(slug);
+---
+
+{target ? (
+  <aside class="my-6 border-[3px] border-double border-black p-4 bg-[var(--color-newsprint-light)]">
+    <div class="font-sans text-[10px] uppercase tracking-widest text-center border-b border-black pb-1 mb-2">
+      Related Coverage
+    </div>
+    {target.data.kicker && (
+      <div class="font-sans text-[10px] uppercase tracking-widest mb-1">
+        {target.data.kicker}
+      </div>
+    )}
+    <a href={`/${target.data.slug}`} class="block group">
+      <h3 class="font-display font-black tracking-tight leading-tight text-2xl group-hover:underline">
+        {target.data.headline}
+      </h3>
+      {target.data.dek && (
+        <p class="font-serif italic text-sm mt-1">{target.data.dek}</p>
+      )}
+      <div class="font-sans text-[10px] uppercase tracking-widest mt-2 underline">
+        Continued on page {page} &rsaquo;
+      </div>
+    </a>
+  </aside>
+) : (
+  <aside class="my-6 border-[3px] border-double border-black p-4 text-sm font-sans">
+    [Related article not found: {slug}]
+  </aside>
+)}

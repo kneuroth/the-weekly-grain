@@ -1,0 +1,65 @@
+---
+import type { Ad } from "../ads";
+
+interface Props {
+  ad: Ad;
+}
+
+const { ad } = Astro.props;
+---
+
+<div class="border border-black p-2">
+  <div class="font-sans text-[9px] uppercase tracking-widest border-b border-black pb-1 mb-2 text-center">
+    Advertisement
+  </div>
+
+  {ad.kind === "image" && (
+    <a href={ad.href} class="block">
+      <img
+        src={ad.src}
+        alt={ad.alt}
+        class={`w-full object-cover border border-black ${ad.noGrayscale ? "no-grayscale" : ""}`}
+      />
+      {ad.caption && (
+        <div class="font-display font-black text-center text-sm leading-tight tracking-tight mt-2 uppercase">
+          {ad.caption}
+        </div>
+      )}
+    </a>
+  )}
+
+  {ad.kind === "text" && (
+    ad.href ? (
+      <a href={ad.href} class="block text-center">
+        <div class="font-display font-black uppercase tracking-tight text-2xl leading-none">
+          {ad.headline}
+        </div>
+        <p class="font-serif text-xs mt-2 leading-snug">{ad.body}</p>
+      </a>
+    ) : (
+      <div class="text-center">
+        <div class="font-display font-black uppercase tracking-tight text-2xl leading-none">
+          {ad.headline}
+        </div>
+        <p class="font-serif text-xs mt-2 leading-snug">{ad.body}</p>
+      </div>
+    )
+  )}
+
+  {ad.kind === "html" && (
+    ad.href ? (
+      <a
+        href={ad.href}
+        class="block overflow-hidden"
+        style={ad.maxHeight ? `max-height:${ad.maxHeight}px` : undefined}
+        set:html={ad.html}
+      />
+    ) : (
+      <div
+        class="overflow-hidden"
+        style={ad.maxHeight ? `max-height:${ad.maxHeight}px` : undefined}
+        set:html={ad.html}
+      />
+    )
+  )}
+</div>

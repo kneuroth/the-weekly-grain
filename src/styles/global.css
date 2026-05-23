@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/playfair-display/900.css";
+@import "@fontsource/playfair-display/400-italic.css";
+@import "@fontsource/lora/400.css";
+@import "@fontsource/lora/700.css";
+@import "@fontsource/lora/400-italic.css";
+
+@theme {
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-serif: "Lora", "Georgia", "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-newsprint: #f4ede0;
+  --color-newsprint-light: #fbf8f1;
+  --color-ink: #111111;
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+html,
+body {
+  background: var(--color-newsprint);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+}
+
+img {
+  filter: grayscale(100%);
+}
+img.no-grayscale {
+  filter: none;
+}
+
+.article-body {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.article-body p {
+  margin: 0 0 1rem 0;
+  text-indent: 1.5em;
+}
+
+.article-body p:first-of-type {
+  text-indent: 0;
+}
+
+.article-body > p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 5rem;
+  line-height: 0.85;
+  float: left;
+  padding: 0.35rem 0.6rem 0 0;
+  color: var(--color-ink);
+}
+
+.article-body figure {
+  margin: 1.25rem 0;
+}
+.article-body figure img {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--color-ink);
+}
+.article-body figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  margin-top: 0.35rem;
+  font-style: italic;
+}
+
+.article-body h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  margin: 1.5rem 0 0.5rem;
+  text-align: left;
+}
+
+.article-body a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}

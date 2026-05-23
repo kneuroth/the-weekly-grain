@@ -1,0 +1,112 @@
+---
+import type { CollectionEntry } from "astro:content";
+import "../styles/global.css";
+import { PAPER_NAME } from "../config";
+import {
+  formatNewspaperDate,
+  getVolume,
+  getIssueNumber,
+  getRailArticles,
+  interleaveRailItems,
+  splitTopLevelParagraphs,
+} from "../utils/newspaper";
+import { ADS } from "../ads";
+import Masthead from "../components/Masthead.astro";
+import Rail from "../components/Rail.astro";
+import ArticleHeader from "../components/ArticleHeader.astro";
+import ArticleThumbnail from "../components/ArticleThumbnail.astro";
+import RailAd from "../components/RailAd.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  entry: CollectionEntry<"articles">;
+  articleHtml: string;
+  allArticles: CollectionEntry<"articles">[];
+}
+
+const { entry, articleHtml, allArticles } = Astro.props;
+const {
+  title,
+  slug,
+  headline,
+  kicker,
+  dek,
+  byline,
+  date,
+  heroImage,
+  heroCaption,
+} = entry.data;
+
+const formattedDate = formatNewspaperDate(date);
+const volume = getVolume(date);
+const issue = getIssueNumber(slug, allArticles);
+
+const rails = getRailArticles(slug, allArticles);
+const mobileItems = interleaveRailItems(
+  [...rails.left, ...rails.right],
+  ADS,
+  "left",
+);
+
+const chunks = splitTopLevelParagraphs(articleHtml, 3);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — {PAPER_NAME}</title>
+  </head>
+  <body class="px-3 sm:px-6 lg:px-8 pt-4">
+    <div class="max-w-[1280px] mx-auto">
+      <Masthead date={formattedDate} volume={volume} issue={issue} />
+
+      <div class="lg:grid lg:grid-cols-[200px_1fr_200px] lg:gap-6">
+        <div class="hidden lg:block lg:border-r lg:border-black lg:pr-6">
+          <Rail articles={rails.left} side="left" />
+        </div>
+
+        <main>
+          <ArticleHeader
+            kicker={kicker}
+            headline={headline}
+            dek={dek}
+            byline={byline}
+            date={date}
+            heroImage={heroImage}
+            heroCaption={heroCaption}
+          />
+
+          <div
+            class="article-body hidden lg:block"
+            set:html={articleHtml}
+          />
+
+          <div class="article-body lg:hidden">
+            {chunks.map((chunk, idx) => (
+              <>
+                <Fragment set:html={chunk} />
+                {idx < chunks.length - 1 && idx < mobileItems.length && (
+                  <div class="my-6">
+                    {mobileItems[idx].kind === "thumbnail" ? (
+                      <ArticleThumbnail article={mobileItems[idx].article} />
+                    ) : (
+                      <RailAd ad={mobileItems[idx].ad} />
+                    )}
+                  </div>
+                )}
+              </>
+            ))}
+          </div>
+        </main>
+
+        <div class="hidden lg:block lg:border-l lg:border-black lg:pl-6">
+          <Rail articles={rails.right} side="right" />
+        </div>
+      </div>
+
+      <Footer />
+    </div>
+  </body>
+</html>

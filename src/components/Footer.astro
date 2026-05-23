@@ -1,0 +1,17 @@
+---
+import { PAPER_NAME, TAGLINE } from "../config";
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-12 border-t-[3px] border-double border-black pt-4 pb-8">
+  <div class="text-center font-display font-black tracking-tight text-2xl sm:text-3xl">
+    {PAPER_NAME}
+  </div>
+  <p class="text-center italic font-serif text-sm mt-1">{TAGLINE}</p>
+  <div class="text-center font-sans text-[10px] uppercase tracking-widest mt-3">
+    &copy; {year} {PAPER_NAME} &middot; All rights reserved
+  </div>
+  <div class="text-center font-sans text-[10px] mt-1 opacity-70">
+    Printed on the press by hand. Letters to the editor are welcome.
+  </div>
+</footer>

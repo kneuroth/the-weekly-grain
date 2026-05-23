@@ -1,0 +1,24 @@
+---
+import { PAPER_NAME, TAGLINE } from "../config";
+
+interface Props {
+  date: string;
+  volume: string;
+  issue: string;
+}
+
+const { date, volume, issue } = Astro.props;
+---
+
+<header class="border-b-[3px] border-double border-black pb-2 mb-4">
+  <div class="flex justify-between items-end text-[10px] sm:text-xs font-sans uppercase tracking-widest pb-1 border-b border-black gap-2">
+    <span class="text-left flex-1 leading-tight">{date}</span>
+    <span class="text-right flex-1 leading-tight">Vol. {volume} &middot; No. {issue}</span>
+  </div>
+  <h1 class="font-display font-black text-center tracking-tight leading-none mt-3 text-5xl sm:text-7xl lg:text-8xl">
+    {PAPER_NAME}
+  </h1>
+  <p class="text-center italic font-serif text-sm sm:text-base mt-2">
+    {TAGLINE}
+  </p>
+</header>

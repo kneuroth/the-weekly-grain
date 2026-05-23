@@ -1,0 +1,50 @@
+---
+import { formatNewspaperDate } from "../utils/newspaper";
+
+interface Props {
+  kicker?: string;
+  headline: string;
+  dek?: string;
+  byline: string;
+  date: Date;
+  heroImage?: string;
+  heroCaption?: string;
+}
+
+const { kicker, headline, dek, byline, date, heroImage, heroCaption } = Astro.props;
+---
+
+<header class="mb-6">
+  {kicker && (
+    <div class="font-sans text-xs uppercase tracking-widest text-center mb-2">
+      {kicker}
+    </div>
+  )}
+  <h2 class="font-display font-black text-center tracking-tight leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
+    {headline}
+  </h2>
+  {dek && (
+    <p class="font-serif italic text-center text-lg sm:text-xl mt-3 leading-snug">
+      {dek}
+    </p>
+  )}
+  <div class="flex justify-center items-center gap-3 font-sans text-xs uppercase tracking-widest mt-4 border-t border-b border-black py-2">
+    <span>By {byline}</span>
+    <span aria-hidden="true">&middot;</span>
+    <span>{formatNewspaperDate(date)}</span>
+  </div>
+  {heroImage && (
+    <figure class="mt-5">
+      <img
+        src={heroImage}
+        alt=""
+        class="w-full max-h-[420px] object-cover border border-black"
+      />
+      {heroCaption && (
+        <figcaption class="font-sans text-xs italic mt-1 tracking-wide">
+          {heroCaption}
+        </figcaption>
+      )}
+    </figure>
+  )}
+</header>

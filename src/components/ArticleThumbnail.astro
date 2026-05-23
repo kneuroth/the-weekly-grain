@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatNewspaperDate } from "../utils/newspaper";
+
+interface Props {
+  article: CollectionEntry<"articles">;
+}
+
+const { article } = Astro.props;
+const { slug, headline, heroImage, date, kicker } = article.data;
+---
+
+<a
+  href={`/${slug}`}
+  class="block border border-black p-2 hover:bg-black/5 transition-colors"
+>
+  {heroImage && (
+    <img
+      src={heroImage}
+      alt=""
+      class="w-full h-24 object-cover mb-2 border-b border-black"
+    />
+  )}
+  {kicker && (
+    <div class="font-sans text-[10px] uppercase tracking-widest mb-1">
+      {kicker}
+    </div>
+  )}
+  <h3 class="font-display font-black leading-tight tracking-tight text-base sm:text-lg">
+    {headline}
+  </h3>
+  <div class="font-sans text-[10px] uppercase tracking-widest mt-1 opacity-70">
+    {formatNewspaperDate(date)}
+  </div>
+</a>
