@@ -16,6 +16,7 @@ import Rail from "../components/Rail.astro";
 import ArticleHeader from "../components/ArticleHeader.astro";
 import ArticleThumbnail from "../components/ArticleThumbnail.astro";
 import RailAd from "../components/RailAd.astro";
+import CassettePlayer from "../components/CassettePlayer.astro";
 import Footer from "../components/Footer.astro";
 
 interface Props {
@@ -108,5 +109,9 @@ const chunks = splitTopLevelParagraphs(articleHtml, 3);
 
       <Footer />
     </div>
+
+    {entry.data.audio && (
+      <CassettePlayer audio={entry.data.audio} />
+    )}
   </body>
 </html>

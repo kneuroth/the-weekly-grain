@@ -96,6 +96,45 @@ So if the file lives at `public/images/bagel.jpg`, you write `src="/images/bagel
 - **Size**: there's no automatic resizing. If you upload a 4000×3000px photo, the browser will download all of it. Resize/compress images before uploading (any photo editor, or a tool like [squoosh.app](https://squoosh.app)). A hero image around 1200px wide is plenty.
 - **Captions**: `<figcaption>` text renders in italic small sans below the figure. Keep it short.
 
+## Adding audio to an article
+
+Each article can optionally have an audio track attached — a spoken version, a soundscape, a song. When present, a small cassette-deck control panel pokes in from the right side of the screen with play, pause, and rewind.
+
+### Frontmatter field
+
+| Field   | Required | What it does                                                                      |
+| :------ | :------- | :-------------------------------------------------------------------------------- |
+| `audio` | no       | Path or URL to the audio file. The cassette player only renders when this is set. |
+
+```yaml
+---
+slug: "my-article"
+title: "..."
+audio: "/audio/my-article.mp3"
+---
+```
+
+### Where to put audio files
+
+Drop your file in `public/audio/` and reference it with a leading slash (no `public` in the URL):
+
+```
+public/audio/my-article.mp3   →   audio: "/audio/my-article.mp3"
+```
+
+External URLs work too (`audio: "https://example.com/track.mp3"`).
+
+### Format
+
+Use **mp3** unless you have a reason not to — it plays everywhere. `m4a`, `ogg`, and `wav` also work in most modern browsers but coverage varies.
+
+### Behavior
+
+- Player appears bottom-right and is open by default whenever `audio` is set.
+- Click the `─` button to minimize — the deck slides offscreen and a small audio-icon tab stays clipped to the right edge.
+- Click the tab to bring the deck back.
+- Audio doesn't carry across navigation; each article is its own session.
+
 ## Deploying to Netlify
 
 The repo is set up for static deploys to Netlify. Two files do the work:

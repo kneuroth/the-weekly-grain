@@ -13,6 +13,7 @@ const articles = defineCollection({
     date: z.coerce.date(),
     heroImage: z.string().optional(),
     heroCaption: z.string().optional(),
+    audio: z.string().optional(),
   }),
 });
 

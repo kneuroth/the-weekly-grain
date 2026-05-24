@@ -100,6 +100,10 @@ const heroCaption = heroImage
     )
   : "";
 
+const audio = await ask(
+  "audio — path or URL to an audio file (e.g. /audio/read-aloud.mp3). Drop your file in public/audio/ and reference it with a leading slash. Leave blank for no audio.",
+);
+
 rl.close();
 
 const target = join(ARTICLES_DIR, `${slug}.mdx`);
@@ -118,6 +122,7 @@ fm.push(`byline: "${byline.replace(/"/g, '\\"')}"`);
 fm.push(`date: ${date}`);
 if (heroImage) fm.push(`heroImage: "${heroImage}"`);
 if (heroCaption) fm.push(`heroCaption: "${heroCaption.replace(/"/g, '\\"')}"`);
+if (audio) fm.push(`audio: "${audio}"`);
 fm.push("---");
 
 const body = `
